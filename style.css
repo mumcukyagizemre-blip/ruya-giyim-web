@@ -1,0 +1,351 @@
+/* GENEL AYARLAR VE RENK PALETİ [cite: 39] */
+:root {
+    --primary-color: #233b61; /* Lacivert: Kurumsal Ana Renk */
+    --accent-color: #f39c12;  /* Turuncu: İştah açıcı vurgu rengi */
+    --bg-color: #f4f6f7;      /* Açık Gri: Zemin */
+    --text-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* RESPONSIVE ARCHITECT STİLLERİ */
+
+/* Navbar Düzeni */
+.navbar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    /* Flexbox kullanarak logoyu sola, linkleri sağa itiyoruz */
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    /* Linkleri yan yana dizmek için flex kullanıyoruz */
+    display: flex; 
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Hero (Karşılama) Bölümü */
+.hero {
+    background-color: white;
+    padding: 4rem 2rem;
+    /* İçeriği hizalamak için Flexbox */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Yazı sol, Resim sağ */
+    gap: 2rem;
+}
+
+.hero-text {
+    flex: 1; /* Alana eşit yayılmaya çalışıuoruz */
+}
+
+.hero-image-placeholder {
+    flex: 1;
+    height: 300px;
+    background-color: #ddd;
+    border: 2px dashed #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-weight: bold;
+}
+
+.cta-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 30px; /* Butonu biraz daha büyüttüm */
+    
+    margin-top: 40px; /* Yazılardan uzaklaşması için boşluk artırıldı */
+    display: inline-block; /* Link olduğu için margin'in işlemesi için gerekli */
+    
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    text-decoration: none; /* Alt çizgiyi kaldırdık */
+}
+
+/* Hizmetler Grid Bölümü */
+.services {
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.grid-container {
+    /* Grid Mimarisi: Geniş ekranda 3 sütun [cite: 25] */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; /* Kartlar arası boşluk */
+    margin-top: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card-img-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: #eee;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--primary-color);
+    color: white;
+}
+
+.price-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVE KURALLAR)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Tablet Modu: Grid 2 sütuna düşer [cite: 25] */
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 600px) {
+    /* Mobil Modu */
+
+    /* Navbar: Linkler alt alta veya gizlenebilir, burada basitçe ortalayıp alt alta yapıyoruz [cite: 22] */
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Hero: Resim Üste, Yazı Alta geçmeli [cite: 24] */
+    .hero {
+        /* Flex yönünü ters çevirerek görseli (HTML'de altta) görsel olarak üste alıyoruz */
+        flex-direction: column-reverse; 
+        text-align: center;
+    }
+
+    /* Grid: Tek sütuna düşer  */
+    .grid-container {
+        grid-template-columns: 1fr; 
+    }
+}
+
+
+/* (FİYATLANDIRMA) */
+
+.task2-container {
+    max-width: 1000px;
+    margin: 3rem auto;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+/* Hedef: HTML'i bozmadan listeyi yan yana getirmek */
+.pricing-list {
+    /* Alt alta olan divleri yan yana getirmek için Flexbox kullanıyoruz */
+    display: flex; 
+    
+    /* İçeriği ortalamak için */
+    justify-content: center; 
+    
+    /* Kartlar arası boşluk bırakmak için gap kullanıyoruz */
+    gap: 30px; 
+    
+    /* Mobilde sığmazsa aşağı kaysın diye wrap ekliyoruz */
+    flex-wrap: wrap; 
+    
+    margin-top: 2rem;
+}
+
+.pricing-item {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 2rem;
+    border-radius: 10px;
+    
+    /* Flex item genişliği ayarı */
+    flex: 1; 
+    min-width: 250px; /* Çok küçülmesini engellemek için */
+    
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.pricing-item.popular {
+    /* Ortadaki kartı vurgulamak için (HTML değiştirmeden CSS ile) */
+    border: 2px solid var(--accent-color);
+    transform: scale(1.05); /* Biraz büyüt */
+}
+
+.pricing-item h2 {
+    color: var(--primary-color);
+}
+
+.pricing-item .price {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin: 1rem 0;
+    font-weight: bold;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 3rem 0;
+}
+
+/* Rezervasyon Bölümü Stilleri */
+.reservation-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto; /* Ortalar */
+    text-align: left; /* Form içeriğini sola yasla */
+}
+
+.reservation-section h2 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.reservation-section > p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.reservation-form .form-group {
+    margin-bottom: 15px;
+}
+
+.reservation-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.reservation-form input, 
+.reservation-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Yan yana durması gereken inputlar için (Tarih ve Saat) */
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1; /* Eşit genişlikte dağıl */
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #1a2b48; /* Biraz daha koyu lacivert */
+}
+
+/* Mobilde form satırlarının alt alta düşmesi için */
+@media (max-width: 500px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Hero Resim Konteynerı */
+.hero-image-container {
+    flex: 1;
+    height: 350px; /* Yüksekliği sabitledik */
+    border-radius: 10px;
+    overflow: hidden; /* Resim taşarsa gizle */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Hero Resim Ayarı */
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Resmi sündürmeden kutuya doldurur */
+}
+
+/* Kart (Menü) Resimleri */
+.card-img {
+    width: 100%;
+    height: 200px; /* Kart resim yüksekliği */
+    object-fit: cover; /* Kare içine sığdırır */
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* MOBİL UYUM İÇİN KÜÇÜK DÜZELTME */
+@media (max-width: 600px) {
+    .hero-image-container {
+        width: 100%; /* Mobilde tam genişlik */
+        height: 250px; /* Mobilde biraz daha kısa olsun */
+        margin-bottom: 20px;
+    }
+}

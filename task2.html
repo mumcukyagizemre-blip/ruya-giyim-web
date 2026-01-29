@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menü ve Rezervasyon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="task2-container">
+        <h1>Menü Paketleri</h1>
+        <p>Size özel hazırladığımız menü seçenekleri.</p>
+
+        <div class="pricing-list">
+            <div class="pricing-item">
+                <h2>Öğrenci Menü</h2>
+                <div class="price">150 TL</div>
+                <p>Burger + İçecek</p>
+                <button onclick="selectPackage('Öğrenci Menü')">Seç</button>
+            </div>
+
+            <div class="pricing-item popular">
+                <h2>Çift Kişilik</h2>
+                <div class="price">400 TL</div>
+                <p>2 Ana Yemek + Tatlı</p>
+                <button onclick="selectPackage('Çift Kişilik')">Seç</button>
+            </div>
+
+            <div class="pricing-item">
+                <h2>Aile Paketi</h2>
+                <div class="price">850 TL</div>
+                <p>4 Ana Yemek + İçecekler</p>
+                <button onclick="selectPackage('Aile Paketi')">Seç</button>
+            </div>
+        </div>
+        
+        <hr class="divider">
+
+        <div id="reservation" class="reservation-section">
+            <h2>Masa Rezervasyonu</h2>
+            <p>Seçtiğiniz menüyü yerinde tatmak için hemen rezervasyon yapın.</p>
+            
+            <form class="reservation-form" onsubmit="submitReservation(event)">
+                
+                <div class="form-group">
+                    <label>Ad Soyad:</label>
+                    <input type="text" required placeholder="İsim Giriniz">
+                </div>
+
+                <div class="form-group">
+                    <label>E-posta Adresi:</label>
+                    <input type="email" required placeholder="ornek@email.com">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tarih:</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Saat:</label>
+                        <input type="time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Seçili Paket:</label>
+                    <input type="text" id="selected-package" value="Henüz Seçilmedi" readonly style="background:#eee;">
+                </div>
+
+                <button type="submit" class="submit-btn">Randevuyu Onayla</button>
+            </form>
+        </div>
+
+        <br><br>
+        <a href="index.html">← Ana Sayfaya Dön</a>
+    </div>
+
+    <script>
+        function selectPackage(packageName) {
+            document.getElementById('selected-package').value = packageName;
+            document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function submitReservation(e) {
+            e.preventDefault();
+            alert("Tebrikler! Rezervasyonunuz ve iletişim bilgileriniz doğrultusunda başarıyla kaydedildi. RÜYA da buluşmak üzere...");
+        }
+    </script>
+
+</body>
+</html>
